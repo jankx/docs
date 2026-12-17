@@ -104,7 +104,86 @@ Sau khi lưu, theme sẽ hiển thị demo data và template từ nguồn online
 
 ---
 
-## 6. Child Theme
+## 6. Web UI Dashboard (Giao diện quản trị)
+
+Cả hai trang quản trị nằm trong **Jankx Dashboard** (menu phụ của `jankx-dashboard`):
+
+### 6.1 Trang Demo Data — `Jankx Dashboard → Demo Data`
+
+URL: `/wp-admin/admin.php?page=jankx-demo-data`
+
+**Các thành phần chính:**
+
+| Thành phần | Mô tả |
+|------------|-------|
+| **Cấu hình API Online** | Ô nhập API Endpoint (mặc định `https://jankx.pages.dev/api/v1`) và nút **Save Endpoint** để lưu vào option `jankx_online_api_endpoint`. |
+| **Lưới Demo Cards** | Hiển thị từng demo dưới dạng card với thumbnail, nguồn (Local/Online), tác giả, phiên bản, tags, và nhãn "Active" nếu đang sử dụng. |
+| **Nút hành động** | **Import** (nếu chưa active) hoặc **Remove** (nếu đã active) trên mỗi card. |
+| **Progress bar** | Hiển thị tiến độ import/xóa demo data theo thời gian thực. |
+| **Kết quả** | Thông báo thành công/lỗi sau khi thao tác hoàn tất, kèm tùy chọn reload trang. |
+
+**Class CSS chính:** `.jankx-demo-data-wrap`, `.jankx-demo-source-config`, `.jankx-demo-grid`, `.jankx-demo-card`, `.jankx-demo-thumb`, `.jankx-demo-source-badge`, `.jankx-demo-actions`, `.jankx-demo-progress`, `.jankx-demo-result`.
+
+**File asset:**
+- JS: `resources/assets/js/demo-data.js` (xử lý AJAX import/reset/save-endpoint)
+- CSS: `resources/assets/css/demo-data.css`
+
+### 6.2 Trang Template Library — `Jankx Dashboard → Template Library`
+
+URL: `/wp-admin/admin.php?page=jankx-template-library`
+
+**Các thành phần chính:**
+
+| Thành phần | Mô tả |
+|------------|-------|
+| **Thông báo template đang active** | Hiển thị notice màu xanh lá khi có template active, kèm nút **Remove Template**. |
+| **Lưới Template Cards** | Hiển thị từng template với thumbnail, nguồn (Local/Online/Contributed), tên, mô tả, tags, và nhãn "Active". |
+| **Nút Apply Template** | Khi nhấn, hệ thống xác nhận, sau đó tự tạo child theme `jankx-child`, copy các file template vào child theme, và áp dụng theme options. |
+| **Nút Remove Template** | Xóa template đang active. |
+| **Progress bar** | Hiển thị tiến độ tạo child theme và áp dụng template. |
+| **Kết quả** | Thông báo thành công/lỗi, bao gồm thư mục child theme được tạo và liên kết đến **Appearance → Themes** để kích hoạt. |
+
+**Class CSS chính:** `.jankx-template-library-wrap`, `.jankx-notice`, `.jankx-template-grid`, `.jankx-template-card`, `.jankx-template-thumb`, `.jankx-template-source-badge`, `.jankx-template-actions`, `.jankx-template-progress`, `.jankx-template-result`.
+
+**File asset:**
+- JS: `resources/assets/js/template-library.js` (xử lý AJAX apply/reset template)
+- CSS: `resources/assets/css/template-library.css`
+
+### 6.3 Luồng thao tác người dùng (Template Library)
+
+```
+1. Vào Jankx Dashboard → Template Library
+   ↓
+2. Xem danh sách template (local + online)
+   ↓
+3. Chọn template → nhấn "Apply Template"
+   ↓
+4. Xác nhận: "Apply this template? A child theme will be created."
+   ↓
+5. Hệ thống tạo jankx-child, copy template files, áp dụng options
+   ↓
+6. Xem kết quả → vào Appearance → Themes để kích hoạt jankx-child
+```
+
+### 6.4 Luồng thao tác người dùng (Demo Data)
+
+```
+1. Vào Jankx Dashboard → Demo Data
+   ↓
+2. (Tùy chọn) Lưu API Endpoint cho nguồn online
+   ↓
+3. Chọn demo (local hoặc online)
+   ↓
+4. Nhấn "Import"
+   ↓
+5. Theo dõi progress bar → xem kết quả
+   ↓
+6. Trang reload, demo được đánh dấu là "Active"
+```
+
+---
+
+## 7. Child Theme
 
 Khi áp dụng template, `ChildThemeFactory` thực hiện:
 
@@ -120,7 +199,7 @@ Khi áp dụng template, `ChildThemeFactory` thực hiện:
 
 ---
 
-## 7. AJAX Endpoints (Theme)
+## 8. AJAX Endpoints (Theme)
 
 | Endpoint | Hành động | Mô tả |
 |----------|-----------|-------|
@@ -134,7 +213,7 @@ Khi áp dụng template, `ChildThemeFactory` thực hiện:
 
 ---
 
-## 8. Hooks & Filters
+## 9. Hooks & Filters
 
 ### Actions
 
@@ -161,7 +240,7 @@ Khi áp dụng template, `ChildThemeFactory` thực hiện:
 
 ---
 
-## 9. Ví dụ mở rộng
+## 10. Ví dụ mở rộng
 
 ### Thêm nguồn demo data tùy chỉnh
 
@@ -188,7 +267,7 @@ add_filter('jankx/template_bundles', function ($bundles) {
 
 ---
 
-## 10. Yêu cầu hệ thống
+## 11. Yêu cầu hệ thống
 
 - WordPress 6.0+
 - PHP 8.0+
@@ -197,7 +276,7 @@ add_filter('jankx/template_bundles', function ($bundles) {
 
 ---
 
-## 11. Bảo mật
+## 12. Bảo mật
 
 - Tất cả AJAX request đều sử dụng `check_ajax_referer()` với nonce.
 - API online yêu cầu Bearer token (lưu trong option `jankx_online_api_token`).

@@ -43,8 +43,8 @@ Theme sẽ tự động hiển thị demo data và template từ nguồn online 
 
 1. Vào **Jankx Dashboard → Demo Data**.
 2. Chọn một demo (ví dụ: "Gaming Portal", "Blog Magazine", "Pet Shop").
-3. Nhấn **Import**.
-4. Kết quả: nội dung mẫu được import, tùy chọn theme được cập nhật.
+3. Nhấn **Import**. Theo dõi progress bar và thông báo kết quả dưới trang.
+4. Kết quả: nội dung mẫu được import, tùy chọn theme được cập nhật. Demo được đánh dấu "Active".
 5. Để xóa, nhấn **Remove**.
 
 ---
@@ -53,13 +53,14 @@ Theme sẽ tự động hiển thị demo data và template từ nguồn online 
 
 1. Vào **Jankx Dashboard → Template Library**.
 2. Chọn một template (ví dụ: "Corporate", "Magazine", "Creative", "Landing").
-3. Nhấn **Apply Template**.
-4. Hệ thống sẽ:
+3. Nhấn **Apply Template**. Xác nhận thông báo về việc tạo child theme.
+4. Theo dõi progress bar (tạo child theme → copy files → áp dụng options).
+5. Hệ thống sẽ:
    - Tự tạo child theme `jankx-child`.
    - Aktiv child theme.
    - Copy templates, template parts, theme.json vào child theme.
    - Áp dụng theme options và preset colors.
-5. Vào **Appearance → Themes**, kích hoạt `jankx-child` nếu chưa tự động.
+6. Xem kết quả (thông báo thành công, đường dẫn child theme). Vào **Appearance → Themes**, kích hoạt `jankx-child` nếu chưa tự động.
 
 ---
 
@@ -99,6 +100,10 @@ Theme sẽ tự động hiển thị demo data và template từ nguồn online 
 | `includes/app/Providers/DemoDataServiceProvider.php` | Đăng ký demo data + AJAX |
 | `includes/app/Providers/TemplateLibraryServiceProvider.php` | Đăng ký template library + AJAX |
 | `includes/app/Services/TemplateBundle/TemplateBundleApplier.php` | Cập nhật: copy vào child theme |
+| `resources/assets/js/demo-data.js` | AJAX import/reset/save-endpoint (Demo Data page) |
+| `resources/assets/css/demo-data.css` | Styling trang Demo Data |
+| `resources/assets/js/template-library.js` | AJAX apply/reset template (Template Library page) |
+| `resources/assets/css/template-library.css` | Styling trang Template Library |
 | `config/app.php` | Đăng ký 2 provider mới |
 | `docs/TEMPLATE_AND_DEMO_DATA.md` | Tài liệu chi tiết theme |
 
